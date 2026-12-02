@@ -3,20 +3,28 @@
 <title>Privacy Policy</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
 <h1>Privacy policy</h1>
-<p class="muted">Shadow Archives Tools · Last updated: December 2, 2026</p>
+<p class="muted">Shadow Archives Tools · Last updated: December 3, 2026</p>
 
 <h2>Who uses this tool</h2>
 <p>Shadow Archives Tools is a private tool used only by the owner of the Shadow Archives YouTube channel,
 to analyse that channel. It has no other users.</p>
 
 <h2>What data it accesses</h2>
-<p>With the owner's permission, through Google OAuth and read-only access (<code>youtube.readonly</code> and
-<code>yt-analytics.readonly</code>), the tool reads the channel's own public video list and its YouTube Analytics
-figures: views, watch time, average view duration and percentage, likes, comments, shares, subscribers gained and lost,
-and traffic sources. It also reads public data about other channels through the YouTube Data API.</p>
+<p>With the owner's permission, through Google OAuth, the tool uses these YouTube permissions on the owner's own channel only:</p>
+<ul>
+<li><code>youtube.readonly</code> and <code>yt-analytics.readonly</code>: to read the channel's own video list and its
+YouTube Analytics figures (views, watch time, average view duration and percentage, likes, comments, shares,
+subscribers gained and lost, traffic sources, audience retention);</li>
+<li><code>youtube.upload</code> and <code>youtube.force-ssl</code>: to upload the owner's own videos as private,
+scheduled uploads, and to set their thumbnails, captions and playlists. A short test upload may be made and
+immediately deleted to check upload settings.</li>
+</ul>
+<p>It also reads public data about other channels through the YouTube Data API (public video titles and view counts)
+for competitive research.</p>
 <p>It does not access viewers' personal data, private messages, payment information or any other Google service.</p>
 
 <h2>How the data is used and stored</h2>
+<p>The tool never posts, edits or deletes anything on other channels, and never reads viewers' personal data.</p>
 <p>The figures are used only to produce a weekly performance report for the channel owner. Reports and the
 underlying figures are stored in the owner's private code repository. The data is not sold, shared with third
 parties, or used for advertising.</p>
@@ -29,6 +37,9 @@ its own terms and does not use API data to train its models.</p>
 including the Limited Use requirements. This tool also uses YouTube API Services; see the
 <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the
 <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<h2>Terms</h2>
+<p>See the <a href="terms.html">terms of use</a>.</p>
 
 <h2>Revoking access</h2>
 <p>Access can be revoked at any time from <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
