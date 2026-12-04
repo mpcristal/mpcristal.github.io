@@ -7,7 +7,7 @@
 
 <h2>Who uses this tool</h2>
 <p>Shadow Archives Tools is a private tool used only by the owner of the Shadow Archives YouTube channel,
-to analyse that channel. It has no other users.</p>
+to run that channel and to share its short videos to the owner's own TikTok account. It has no other users.</p>
 
 <h2>What data it accesses</h2>
 <p>With the owner's permission, through Google OAuth, the tool uses these YouTube permissions on the owner's own channel only:</p>
@@ -16,33 +16,35 @@ to analyse that channel. It has no other users.</p>
 YouTube Analytics figures (views, watch time, average view duration and percentage, likes, comments, shares,
 subscribers gained and lost, traffic sources, audience retention);</li>
 <li><code>youtube.upload</code> and <code>youtube.force-ssl</code>: to upload the owner's own videos as private,
-scheduled uploads, and to set their thumbnails, captions and playlists. A short test upload may be made and
-immediately deleted to check upload settings.</li>
+scheduled uploads, to set their thumbnails, captions and playlists, and to post the owner's comments and replies
+under the owner's own videos. A short test upload may be made and immediately deleted to check upload settings.</li>
 </ul>
 <p>It also reads public data about other channels through the YouTube Data API (public video titles and view counts)
 for competitive research.</p>
+<p>Apart from the public comments described below, it does not access viewers' personal data, private messages,
+payment information or any other Google service.</p>
 
-<h2>TikTok and Instagram</h2>
-<p>With the owner's permission, the tool publishes the owner's own short videos to the owner's own accounts, through the
-official APIs, and only reads the basic account information needed to post:</p>
-<ul>
-<li><strong>TikTok</strong> (Login Kit and Content Posting API, scopes <code>user.info.basic</code>, <code>video.upload</code>,
-<code>video.publish</code>): sends the owner's videos to the owner's TikTok inbox as drafts, or publishes them to the owner's account.</li>
-<li><strong>Instagram</strong> (Instagram API with Instagram Login, permissions <code>instagram_business_basic</code> and
-<code>instagram_business_content_publish</code>): publishes Reels to the owner's own Instagram professional account.</li>
-</ul>
-<p>The tool does not read followers' data, messages or other accounts. Access tokens are stored encrypted or as secrets in
-the owner's private repository. Access can be revoked at any time in TikTok (Settings → Security → Manage app permissions)
-and in Instagram (Settings → Website permissions → Apps and websites).</p>
-<p>It does not access viewers' personal data, private messages, payment information or any other Google service.</p>
+<h2>Comments on the owner's videos</h2>
+<p>To answer viewers on the owner's behalf, the tool reads the public comments posted under the owner's own videos
+(the comment text and the commenter's public display name). These are sent to Anthropic's Claude API to draft a
+reply, which is posted from the owner's channel. The tool keeps only the IDs of the comments it has answered, and a
+short log of its replies (display name, the first words of the comment and the reply) in the owner's private repository.</p>
+
+<h2>TikTok</h2>
+<p>With the owner's permission, the tool shares the owner's own short videos to the owner's own TikTok account, through
+TikTok's official Login Kit and Content Posting API (scopes <code>user.info.basic</code>, <code>video.upload</code>,
+<code>video.publish</code>): it sends the videos to the owner's TikTok inbox as drafts, or publishes them to the owner's
+account. It only reads the basic account information needed to post.</p>
+<p>The tool does not read followers' data, messages or other accounts. The access tokens are stored encrypted in the
+owner's private repository. Access can be revoked at any time in TikTok (Settings → Security → Manage app permissions).</p>
 
 <h2>How the data is used and stored</h2>
-<p>The tool never posts, edits or deletes anything on other channels, and never reads viewers' personal data.</p>
+<p>The tool never posts, edits or deletes anything on other channels or other accounts.</p>
 <p>The figures are used only to produce a weekly performance report for the channel owner. Reports and the
-underlying figures are stored in the owner's private code repository. The data is not sold, shared with third
-parties, or used for advertising.</p>
-<p>To write the report, the figures are sent to an AI service (Anthropic's Claude API), which processes them under
-its own terms and does not use API data to train its models.</p>
+underlying figures are stored in the owner's private code repository. The data is not sold, used for advertising,
+or shared with third parties other than the AI service below.</p>
+<p>To write the report and the replies to comments, the figures and the comments are sent to an AI service
+(Anthropic's Claude API), which processes them under its own terms and does not use API data to train its models.</p>
 
 <h2>Google API Services</h2>
 <p>Use of information received from Google APIs adheres to the
