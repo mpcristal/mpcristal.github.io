@@ -3,7 +3,7 @@
 <title>Privacy Policy</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
 <h1>Privacy policy</h1>
-<p class="muted">Shadow Archives Tools · Last updated: December 3, 2026</p>
+<p class="muted">Shadow Archives Tools · Last updated: December 4, 2026</p>
 
 <h2>Who uses this tool</h2>
 <p>Shadow Archives Tools is a private tool used only by the owner of the Shadow Archives YouTube channel,
@@ -21,6 +21,21 @@ immediately deleted to check upload settings.</li>
 </ul>
 <p>It also reads public data about other channels through the YouTube Data API (public video titles and view counts)
 for competitive research.</p>
+
+<h2>TikTok, Instagram and Facebook</h2>
+<p>With the owner's permission, the tool publishes the owner's own short videos to the owner's own accounts, through the
+official APIs, and only reads the basic account information needed to post:</p>
+<ul>
+<li><strong>TikTok</strong> (Login Kit and Content Posting API, scopes <code>user.info.basic</code>, <code>video.upload</code>,
+<code>video.publish</code>): sends the owner's videos to the owner's TikTok inbox as drafts, or publishes them to the owner's account.</li>
+<li><strong>Instagram and Facebook</strong> (Instagram Graph API and Pages API, permissions <code>pages_show_list</code>,
+<code>pages_read_engagement</code>, <code>pages_manage_posts</code>, <code>instagram_basic</code>,
+<code>instagram_content_publish</code>, <code>business_management</code>): publishes Reels to the owner's Facebook Page
+and to the Instagram professional account linked to it.</li>
+</ul>
+<p>The tool does not read followers' data, messages or other accounts. Access tokens are stored encrypted or as secrets in
+the owner's private repository. Access can be revoked at any time in TikTok (Settings → Security → Manage app permissions)
+and in Facebook (Settings → Business integrations).</p>
 <p>It does not access viewers' personal data, private messages, payment information or any other Google service.</p>
 
 <h2>How the data is used and stored</h2>

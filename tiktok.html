@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect TikTok</title><link rel="stylesheet" href="style.css">
+<style>
+input{font:16px/1.4 system-ui,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid #5a5250;background:#1b1819;color:#efe6d8;width:100%;max-width:420px}
+button{font:600 16px system-ui,sans-serif;padding:10px 16px;border-radius:8px;border:0;background:#e5322d;color:#fff;cursor:pointer;margin-top:10px}
+code{display:inline-block;padding:10px 12px;background:#1b1819;border:1px solid #5a5250;border-radius:8px;overflow-wrap:anywhere;max-width:100%}
+.ok{color:#7fd18b}.err{color:#ff8d89}
+</style></head>
+<body><main>
+<h1>Connecter TikTok</h1>
+<p class="muted">Shadow Archives Tools · TikTok authorization page</p>
+
+<section id="depart">
+  <p>1. Colle la <strong>Client key</strong> de ton application TikTok
+  (developers.tiktok.com → Manage apps → ton application), puis clique sur le bouton.</p>
+  <input id="cle" placeholder="Client key" autocomplete="off">
+  <br><button id="aller" type="button">Se connecter avec TikTok</button>
+</section>
+
+<section id="zone-code" hidden>
+  <p class="ok">✅ TikTok a autorisé l'application. Voici ton code (valable quelques minutes) :</p>
+  <p><code id="code"></code></p>
+  <button id="copier" type="button">Copier le code</button>
+  <p>2. Ouvre GitHub → <strong>Actions</strong> → <strong>Connecter les réseaux</strong> → Run workflow →
+  colle le code dans « Code TikTok » → Run workflow.</p>
+</section>
+
+<section id="zone-erreur" hidden>
+  <p class="err">❌ TikTok a refusé : <span id="erreur"></span></p>
+  <p>Recommence depuis le début de cette page.</p>
+</section>
+
+<p class="muted"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></p>
+</main>
+<script>
+{
+  const params = new URLSearchParams(location.search);
+  const code = params.get("code");
+  if (code) {
+    document.getElementById("depart").hidden = true;
+    document.getElementById("zone-code").hidden = false;
+    document.getElementById("code").textContent = code;
+  } else if (params.get("error")) {
+    document.getElementById("zone-erreur").hidden = false;
+    document.getElementById("erreur").textContent = params.get("error_description") || params.get("error");
+  }
+  document.getElementById("aller").addEventListener("click", () => {
+    const cle = document.getElementById("cle").value.trim();
+    if (!cle) { document.getElementById("cle").focus(); return; }
+    const url = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({
+      client_key: cle, response_type: "code", scope: "user.info.basic,video.upload,video.publish",
+      redirect_uri: "https://mpcristal.github.io/tiktok.html", state: Math.random().toString(36).slice(2)
+    });
+    location.href = url;
+  });
+  document.getElementById("copier").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(code); e.target.textContent = "Copié ✓"; }
+    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("code"));
+            const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = "Sélectionné : fais Ctrl+C"; }
+  });
+}
+</script>
+</body></html>
